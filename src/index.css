@@ -399,18 +399,13 @@ footer span { color: #a03928; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
 }
-.touch-controls { display: none; }
-
-@media (hover: none) and (pointer: coarse) {
-  .game-shell { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  .touch-controls { display: block; }
-  .touch-left, .touch-right { position: fixed; bottom: 16px; z-index: 50; display: flex; gap: 14px; }
-  .touch-left { left: 16px; }
-  .touch-right { right: 16px; }
-  .touch-controls button {
-    width: 78px; height: 78px; min-height: 0; padding: 0;
-    border-radius: 50%; font-size: 15px;
-    opacity: .75; touch-action: none; -webkit-tap-highlight-color: transparent;
-  }
-  .touch-controls button:active { opacity: 1; background: #a83c20; }
+.game-shell { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.touch-left, .touch-right { position: fixed; bottom: 24px; z-index: 50; display: flex; gap: 14px; }
+.touch-left { left: 16px; }
+.touch-right { right: 16px; }
+.touch-controls button {
+  width: 78px; height: 78px; min-height: 0; padding: 0;
+  border-radius: 50%; font-size: 15px;
+  opacity: .8; touch-action: none; -webkit-tap-highlight-color: transparent;
 }
+.touch-controls button:active { opacity: 1; background: #a83c20; }

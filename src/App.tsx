@@ -829,7 +829,7 @@ export default function App() {
           </div>
         )}
       </section>
-      {screen === "playing" && <TouchControls />}
+     {screen === "playing" && (navigator.maxTouchPoints > 0 || "ontouchstart" in window) && <TouchControls />}
       <footer>RISING HELL <span>·</span> SURVIVE THE ASCENT</footer>
       <footer>RISING HELL <span>·</span> SURVIVE THE ASCENT</footer>
     </main>
