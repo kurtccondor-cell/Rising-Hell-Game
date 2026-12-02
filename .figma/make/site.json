@@ -1,0 +1,10 @@
+{
+  "description": "Play a fast-paced volcanic survival platformer, racing rising lava and dodging hazards while tracking your climb, score, and survival time.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
