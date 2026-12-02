@@ -147,7 +147,34 @@ function createLevel(level: number, attemptSeed = 0) {
   }
   return { platforms, jets };
 }
+const press = (code: string, down: boolean) =>
+  window.dispatchEvent(new KeyboardEvent(down ? "keydown" : "keyup", { code, cancelable: true }));
 
+const hold = (code: string) => ({
+  onPointerDown: (e: { preventDefault(): void }) => { e.preventDefault(); press(code, true); },
+  onPointerUp: () => press(code, false),
+  onPointerCancel: () => press(code, false),
+  onPointerLeave: () => press(code, false),
+  onContextMenu: (e: { preventDefault(): void }) => e.preventDefault(),
+});
+
+function TouchControls() {
+  useEffect(() => () => {
+    ["ArrowLeft", "ArrowRight", "ShiftLeft", "Space"].forEach((c) => press(c, false));
+  }, []);
+  return (
+    <div className="touch-controls">
+      <div className="touch-left">
+        <button {...hold("ArrowLeft")}>◀</button>
+        <button {...hold("ArrowRight")}>▶</button>
+      </div>
+      <div className="touch-right">
+        <button {...hold("ShiftLeft")}>DASH</button>
+        <button {...hold("Space")}>JUMP</button>
+      </div>
+    </div>
+  );
+}
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const commandRef = useRef<(command: string) => void>(() => {});
@@ -802,6 +829,8 @@ export default function App() {
           </div>
         )}
       </section>
+      {screen === "playing" && <TouchControls />}
+      <footer>RISING HELL <span>·</span> SURVIVE THE ASCENT</footer>
       <footer>RISING HELL <span>·</span> SURVIVE THE ASCENT</footer>
     </main>
   );
